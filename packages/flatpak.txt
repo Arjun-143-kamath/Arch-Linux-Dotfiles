@@ -3,3 +3,4 @@ app.zen_browser.zen
 com.github.wwmm.easyeffects
 com.heroicgameslauncher.hgl
 md.obsidian.Obsidian
+net.millida.launcher

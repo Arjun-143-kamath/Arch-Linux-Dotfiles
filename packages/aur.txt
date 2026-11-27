@@ -1,7 +1,8 @@
 affinity-appimage-bin
+ani-cli
 antigravity-appimage
 dnslookup
-enum4linux
+enum4linux-git
 figma-agent-linux
 flow-network-monitor-bin
 googledot-cursor-theme

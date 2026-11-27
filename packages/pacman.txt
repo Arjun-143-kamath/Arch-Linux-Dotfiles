@@ -33,7 +33,9 @@ fzf
 ghostscript
 ghostty
 git
+git-filter-repo
 github-cli
+gitui
 gloobus-preview
 gnome-keyring
 gnome-themes-extra
@@ -51,6 +53,7 @@ hyprpm
 imagemagick
 impala
 inkscape
+intel-media-driver
 intel-ucode
 iwd
 jdk-openjdk
@@ -60,7 +63,7 @@ kitty
 lazygit
 libopenraw
 libosinfo
-libreoffice-fresh
+libva-utils
 libvirt
 linux
 linux-firmware
@@ -78,6 +81,7 @@ ninja
 nmap
 noto-fonts
 npm
+nvme-cli
 nwg-look
 pacman
 papirus-icon-theme
@@ -99,6 +103,7 @@ rofi
 samba
 satty
 sddm
+serie
 slurp
 sof-firmware
 steam
@@ -106,9 +111,12 @@ sudo
 sushi
 swaybg
 swtpm
+sysstat
 tectonic
+termdown
 texinfo
 thunar
+thunar-archive-plugin
 thunar-media-tags-plugin
 thunar-shares-plugin
 thunar-volman
@@ -129,15 +137,16 @@ virt-viewer
 virt-what
 vlc
 vlc-plugins-all
+vulkan-tools
 waybar
 wf-recorder
 wget
 whois
 wireshark-qt
+xarchiver
 xdg-desktop-portal-hyprland
 xorg-xrdb
 xorg-xsetroot
 yazi
 zip
 zoxide
-intel-media-driver
