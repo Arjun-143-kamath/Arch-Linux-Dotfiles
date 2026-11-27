@@ -1,40 +1,53 @@
 -- =========================================================
--- MONITOR CONFIGURATION LOADER
+-- ARK — Monitor configuration
 -- =========================================================
 
-local hostname_file = io.open("/etc/hostname", "r")
+-- Laptop display: fixed at the top-left of the layout.
+hl.monitor({
+	output = "eDP-1",
+	mode = "1920x1080@60",
+	position = "0x0",
+	scale = 1,
+})
 
-if not hostname_file then
-    print("[monitors] Could not read /etc/hostname")
-    return
-end
+-- HDMI external monitor: automatically positioned
+-- to the right of the existing monitor layout.
+hl.monitor({
+	output = "HDMI-A-1",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
+})
 
-local hostname = hostname_file:read("*a")
-hostname_file:close()
+-- DisplayPort external monitor: automatically positioned.
+hl.monitor({
+	output = "DP-1",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
+})
 
-hostname = hostname:gsub("%s+$", "")
+-- Fallback for other monitors, including USB-C docks
+-- and displays with a different output name.
+hl.monitor({
+	output = "",
+	mode = "preferred",
+	position = "auto",
+	scale = 1,
+})
 
-if hostname == "" then
-    print("[monitors] Hostname is empty")
-    return
-end
+-- =========================================================
+-- Workspaces
+-- =========================================================
 
-local machine_config =
-    os.getenv("HOME")
-    .. "/.config/hypr/machines/"
-    .. hostname
-    .. "/monitors.lua"
+hl.workspace_rule({
+	workspace = "1",
+	monitor = "eDP-1",
+	default = true,
+})
 
-local file = io.open(machine_config, "r")
-
-if not file then
-    print("[monitors] No machine-specific monitor configuration found:")
-    print("[monitors] " .. machine_config)
-    return
-end
-
-file:close()
-
-dofile(machine_config)
-
-print("[monitors] Loaded configuration for: " .. hostname)
+hl.workspace_rule({
+	workspace = "2",
+	monitor = "HDMI-A-1",
+	default = true,
+})

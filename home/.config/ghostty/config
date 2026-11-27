@@ -91,3 +91,6 @@ confirm-close-surface = false
 # =====================================================
 
 config-file = ~/.config/walltheme/generated/ghostty.conf
+
+# Use epoll to avoid excessive reported I/O wait
+async-backend = epoll

@@ -31,6 +31,18 @@ notify() {
         "$title" "$message" >/dev/null 2>&1
 }
 
+# Only battery alerts explicitly start K4.
+notify_urgent() {
+    local title="$1"
+    local message="$2"
+
+    command -v notify-send >/dev/null 2>&1 || return 1
+
+    systemctl --user start k4-notifications.service >/dev/null 2>&1 || return 1
+
+    notify critical "$title" "$message"
+}
+
 # Check whether K4 already owns the notification service.
 # This D-Bus call does NOT activate the notification service.
 notification_server_running() {
@@ -138,9 +150,8 @@ track_charger_state() {
                 ;;
         esac
 
-        if notification_server_running; then
-            notify low "Charger connected" "$message"
-        fi
+        # Charger connection is urgent and can start K4 when closed.
+        notify_urgent "Charger connected" "$message"
     fi
 
     # Always record the state, even when K4 is closed.
@@ -183,7 +194,7 @@ while true; do
 
                 if (( capacity <= CRITICAL_THRESHOLD )); then
                     if [[ ! -f "$CRITICAL_STATE" ]]; then
-                        if notify critical "Battery critically low" \
+                        if notify_urgent "Battery critically low" \
                             "Battery is at ${capacity}%. Connect the charger now."; then
                             : > "$CRITICAL_STATE"
                             : > "$WARNING_STATE"
@@ -191,7 +202,7 @@ while true; do
                     fi
 
                 elif [[ ! -f "$WARNING_STATE" ]]; then
-                    if notify normal "Battery low" \
+                    if notify_urgent "Battery low" \
                         "Battery is at ${capacity}%. ${dim_message}"; then
                         : > "$WARNING_STATE"
                     fi

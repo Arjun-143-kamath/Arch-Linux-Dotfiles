@@ -84,7 +84,6 @@ papirus-icon-theme
 pavucontrol
 php
 pipewire-pulse
-power-profiles-daemon
 python-pynvim
 qalculate-qt
 qemu-full
@@ -141,3 +140,4 @@ xorg-xsetroot
 yazi
 zip
 zoxide
+intel-media-driver

@@ -33,7 +33,8 @@ hl.on("monitor.added", function(monitor)
 	if not monitor or not monitor.name or monitor.name == "" then
 		return
 	end
-	hl.exec_cmd("~/.local/bin/wallpaper-monitor-hotplug.sh" .. string.format("%q", monitor.name))
+
+	hl.exec_cmd("~/.local/bin/wallpaper-monitor-hotplug.sh " .. string.format("%q", monitor.name))
 end)
 
 hl.on("hyprland.start", function()

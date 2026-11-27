@@ -27,6 +27,8 @@ application/x-pkz=CiscoPacketTracer-9.0.1.desktop
 application/x-pksz=CiscoPacketTracer-9.0.1.desktop
 x-scheme-handler/codex=chatgpt.desktop
 x-scheme-handler/hydralauncher=hydralauncher.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=ai.storyteller.wordcraft.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=ai.storyteller.deckcraft.desktop
 
 [Added Associations]
 image/jpeg=viewnior.desktop;satty.desktop;
@@ -44,3 +46,6 @@ application/x-qemu-disk=virt-manager.desktop;
 application/xml=virt-manager.desktop;
 video/matroska=vlc.desktop;
 text/plain=nvim.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=ai.storyteller.wordcraft.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=ai.storyteller.deckcraft.desktop;
+inode/directory=yazi.desktop;
