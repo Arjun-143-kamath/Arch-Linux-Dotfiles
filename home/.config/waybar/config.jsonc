@@ -10,7 +10,7 @@
 
   "modules-left": [
     "clock",
-    "custom/date",
+    "clock#date",
     "mpris"
   ],
 
@@ -87,15 +87,16 @@
     "tooltip": false
   },
 
-  "custom/date": {
-    "exec": "python3 $HOME/.config/waybar/scripts/waybar-calendar.py",
-    "return-type": "json",
-    "format": "{text}",
-    "interval": 60,
+  "clock#date": {
+    "format": "  {:%A, %d %B %Y}",
     "tooltip": true,
-    "on-scroll-up": "python3 $HOME/.config/waybar/scripts/waybar-calendar.py --shift 1",
-    "on-scroll-down": "python3 $HOME/.config/waybar/scripts/waybar-calendar.py --shift -1",
-    "on-click": "python3 $HOME/.config/waybar/scripts/waybar-calendar.py --reset"
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1
+    }
   },
 
   "clock": {
