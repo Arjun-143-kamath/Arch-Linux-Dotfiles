@@ -96,6 +96,7 @@ window#waybar {
 ===================================================== */
 
 #clock,
+#custom-date,
 #pulseaudio,
 #custom-power,
 #custom-notification,
@@ -233,7 +234,8 @@ window#waybar {
     color: @error;
 }
 
-#clock:hover {
+#clock:hover,
+#custom-date:hover {
     color: @accent_hover;
     background: alpha(@surface_alt, 0.80);
 }
