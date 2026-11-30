@@ -81,7 +81,7 @@ python \
 echo
 echo "[5/9] Generating btop theme..."
 
-python   "$WALLTHEME/generate-btop.py"
+python "$WALLTHEME/generate-btop.py"
 
 # =========================================================
 # 6. RELOAD HYPRLAND
@@ -138,11 +138,13 @@ echo
 echo "[8/9] Reloading Waybar..."
 
 if pgrep -x waybar >/dev/null 2>&1; then
-  pkill waybar
+  pkill -x waybar
 fi
 
-waybar >/dev/null 2>&1 &
-
+waybar \
+  -c "$HOME/.config/walltheme/generated/waybar-config.jsonc" \
+  -s "$HOME/.config/waybar/style.css" \
+  >/dev/null 2>&1 &
 # =========================================================
 # 9. RELOAD BTOP
 #
@@ -162,7 +164,7 @@ if [ -n "$BTOP_PIDS" ]; then
 
       kill -USR2 "$PID" 2>/dev/null || true
 
-      echo         "Reload signal sent → btop PID $PID"
+      echo "Reload signal sent → btop PID $PID"
 
     fi
 

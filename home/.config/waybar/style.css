@@ -329,26 +329,3 @@ tooltip label {
     padding: 0;
     margin: 0;
 }
-
-
-/* CALENDAR SELECTOR DIAGNOSTIC */
-
-#clock.calendar-months {
-    color: #ff4040;
-}
-
-#clock.calendar-weekdays {
-    color: #40ff40;
-}
-
-#clock.calendar-days {
-    color: #ffffff;
-}
-
-#clock.calendar-today {
-    color: #ff40ff;
-}
-
-#clock.calendar-weeks {
-    color: #ffff40;
-}
