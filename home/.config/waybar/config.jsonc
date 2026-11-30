@@ -92,13 +92,19 @@
     "tooltip": true,
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
-      "mode": "month",
-      "mode-mon-col": 3,
-      "weeks-pos": "right",
-      "on-scroll": 1
+        "mode": "month",
+        "mode-mon-col": 3,
+        "weeks-pos": "right",
+        "on-scroll": 1,
+        "format": {
+            "months": "<span color='WALLTHEME_ACCENT'><b>{}</b></span>",
+            "weekdays": "<span color='WALLTHEME_ACCENT'><b>{}</b></span>",
+            "days": "<span color='WALLTHEME_FOREGROUND'>{}</span>",
+            "weeks": "<span color='WALLTHEME_MUTED'>{}</span>",
+            "today": "<span color='WALLTHEME_ACCENT'><b><u>{}</u></b></span>"
+        }
     }
   },
-
   "clock": {
     "format": "  {:%H:%M}",
     "tooltip": false

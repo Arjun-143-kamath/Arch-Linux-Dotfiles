@@ -2,13 +2,20 @@
 
 from pathlib import Path
 import json
-
+import re
 
 BASE = Path.home() / ".config/walltheme"
 
 THEME_FILE = BASE / "current.json"
 OUTPUT = BASE / "generated" / "waybar.css"
 
+WAYBAR_CONFIG_SOURCE = (
+    Path.home() / ".config/waybar/config.jsonc"
+)
+
+WAYBAR_CONFIG_OUTPUT = (
+    BASE / "generated" / "waybar-config.jsonc"
+)
 
 def main():
 
@@ -51,15 +58,52 @@ def main():
 @define-color white {theme["white"]};
 """
 
-    OUTPUT.parent.mkdir(
+    OUTPUT.write_text(css)
+    
+    print(f"Generated → {OUTPUT}")
+    
+    
+    # =====================================================
+    # GENERATE WALLTHEME-COLORED WAYBAR CONFIG
+    # =====================================================
+    
+    config = WAYBAR_CONFIG_SOURCE.read_text(encoding="utf-8")
+    
+    replacements = {
+        "WALLTHEME_ACCENT": theme["accent"],
+        "WALLTHEME_FOREGROUND": theme["foreground"],
+        "WALLTHEME_MUTED": theme["muted"],
+    }
+    
+    for placeholder, color in replacements.items():
+    
+        if not isinstance(color, str) or not re.fullmatch(
+            r"#[0-9a-fA-F]{6}", color
+        ):
+            raise ValueError(
+                f"Invalid Walltheme color for {placeholder}: {color}"
+            )
+    
+        config = config.replace(placeholder, color)
+    
+    unresolved = re.findall(r"WALLTHEME_[A-Z_]+", config)
+    
+    if unresolved:
+        raise ValueError(
+            f"Unresolved Waybar color placeholders: {unresolved}"
+        )
+    
+    WAYBAR_CONFIG_OUTPUT.parent.mkdir(
         parents=True,
         exist_ok=True
     )
-
-    OUTPUT.write_text(css)
-
-    print(f"Generated → {OUTPUT}")
-
+    
+    WAYBAR_CONFIG_OUTPUT.write_text(
+        config,
+        encoding="utf-8"
+    )
+    
+    print(f"Generated → {WAYBAR_CONFIG_OUTPUT}")
 
 if __name__ == "__main__":
     main()
