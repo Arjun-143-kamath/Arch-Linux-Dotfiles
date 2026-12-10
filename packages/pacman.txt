@@ -29,6 +29,7 @@ fd
 firefox
 flatpak
 fuse2
+fwupd
 fzf
 ghostscript
 ghostty
@@ -71,6 +72,7 @@ man-db
 man-pages
 metasploit
 mingw-w64-gcc
+msitools
 mupdf
 mupdf-tools
 nautilus
@@ -107,6 +109,7 @@ serie
 slurp
 sof-firmware
 steam
+strace
 sudo
 sushi
 swaybg
@@ -142,7 +145,6 @@ waybar
 wf-recorder
 wget
 whois
-wireshark-qt
 xarchiver
 xdg-desktop-portal-hyprland
 xorg-xrdb
