@@ -1,3 +1,3 @@
-sudo pacman -Syyu
-yay -Syyu
+sudo pacman -Syu
+yay -Syu
 flatpak update
