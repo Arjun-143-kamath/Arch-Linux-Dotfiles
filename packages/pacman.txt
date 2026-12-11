@@ -85,6 +85,8 @@ noto-fonts
 npm
 nvme-cli
 nwg-look
+ollama
+opencode-desktop
 pacman
 papirus-icon-theme
 pavucontrol

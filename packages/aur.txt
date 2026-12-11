@@ -4,7 +4,6 @@ antigravity-appimage
 dnslookup
 enum4linux-git
 figma-agent-linux
-flow-network-monitor-bin
 googledot-cursor-theme
 gpk-bin
 http-parser
