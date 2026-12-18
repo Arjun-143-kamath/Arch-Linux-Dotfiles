@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SCREENSAVER_BIN="$HOME/.local/bin/omarchy-launch-screensaver"
+
+# Nothing to stop if the executable isn't installed.
+[[ -x "$SCREENSAVER_BIN" ]] || exit 0
+
+SCREENSAVER_BIN="$(readlink -f -- "$SCREENSAVER_BIN")"
+
+# Find processes running this exact executable.
+for process in /proc/[0-9]*; do
+    pid="${process##*/}"
+    process_exe="$(readlink -f -- "$process/exe" 2>/dev/null || true)"
+
+    if [[ "$process_exe" == "$SCREENSAVER_BIN" ]]; then
+        kill -TERM "$pid" 2>/dev/null || true
+    fi
+done
+
+exit 0

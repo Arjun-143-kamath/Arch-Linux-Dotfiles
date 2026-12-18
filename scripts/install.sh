@@ -553,6 +553,27 @@ check_display_manager() {
 }
 
 # ============================================================
+# ARK SCREENSAVER
+# ============================================================
+
+install_screensaver() {
+  info "Installing ARK native screensaver"
+
+  local installer="$REPO_DIR/scripts/install-screensaver.sh"
+
+  if [[ ! -x "$installer" ]]; then
+    error "Screensaver installer is missing or not executable:
+$installer"
+  fi
+
+  if [[ "$DRY_RUN" == true ]]; then
+    "$installer" --dry-run
+  else
+    "$installer"
+  fi
+}
+
+# ============================================================
 # CHECK ENVIRONMENT
 # ============================================================
 
@@ -764,6 +785,7 @@ fi
 
 deploy_dotfiles
 deploy_machine_config
+install_screensaver
 
 # ============================================================
 # SYSTEM CONFIGURATION

@@ -1,3 +1,6 @@
 [submodule "home/.config/quickshell/k4"]
 	path = home/.config/quickshell/k4
 	url = https://github.com/Arjun-143-kamath/k4.git
+[submodule "external/omarchy-screensaver"]
+	path = external/omarchy-screensaver
+	url = https://github.com/omacom/omarchy-screensaver.git

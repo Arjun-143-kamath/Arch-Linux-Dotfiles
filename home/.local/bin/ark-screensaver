@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SCREENSAVER_BIN="$HOME/.local/bin/omarchy-launch-screensaver"
+SCREENSAVER_INPUT="$HOME/.config/ark-screensaver/screensaver.txt"
+
+if [[ ! -x "$SCREENSAVER_BIN" ]]; then
+  echo "ERROR: Native screensaver executable not found." >&2
+  echo "Run the ARK screensaver installer first." >&2
+  exit 1
+fi
+
+if [[ ! -f "$SCREENSAVER_INPUT" ]]; then
+  echo "ERROR: ARK screensaver artwork not found: $SCREENSAVER_INPUT" >&2
+  exit 1
+fi
+
+exec "$SCREENSAVER_BIN" "$@" --input "$SCREENSAVER_INPUT"
