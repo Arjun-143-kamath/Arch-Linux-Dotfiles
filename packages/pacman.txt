@@ -133,6 +133,7 @@ tlp
 tree
 ttf-jetbrains-mono
 ttf-meslo-nerd
+ttf-sarasa-gothic
 tumbler
 unrar
 unzip

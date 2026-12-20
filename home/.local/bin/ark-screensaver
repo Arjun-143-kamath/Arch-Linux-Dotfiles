@@ -2,6 +2,9 @@
 
 set -euo pipefail
 
+export ARK_SCREENSAVER_FONT="${ARK_SCREENSAVER_FONT:-/usr/share/fonts/sarasa-gothic/Sarasa-Regular.ttc}"
+export ARK_SCREENSAVER_FONT_INDEX="${ARK_SCREENSAVER_FONT_INDEX:-16}"
+
 SCREENSAVER_BIN="$HOME/.local/bin/omarchy-launch-screensaver"
 SCREENSAVER_INPUT="$HOME/.config/ark-screensaver/screensaver.txt"
 
