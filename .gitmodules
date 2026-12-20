@@ -3,4 +3,5 @@
 	url = https://github.com/Arjun-143-kamath/k4.git
 [submodule "external/omarchy-screensaver"]
 	path = external/omarchy-screensaver
-	url = https://github.com/omacom/omarchy-screensaver.git
+	url = https://github.com/Arjun-143-kamath/omarchy-screensaver.git
+	branch = ark-customizations
